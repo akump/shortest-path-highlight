@@ -38,7 +38,7 @@ import net.runelite.client.ui.overlay.OverlayManager;
 
 @PluginDescriptor(
 	name = "Shortest Path Highlight",
-	description = "Highlights which teleport to click in teleport menus, and what to click on the way, for the path shown by Shortest Path",
+	description = "Highlights what to click next on the path shown by Shortest Path: teleport menus, NPCs, house portals, chat options and minigame teleports",
 	tags = {"teleport", "menu", "shortest", "path", "highlight", "jewellery", "box", "spirit", "tree", "nexus", "diary", "cape", "npc", "house", "poh", "minigame"}
 )
 public class ShortestPathHighlightPlugin extends Plugin

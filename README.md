@@ -1,65 +1,84 @@
-# Shortest Path Highlight
+# <img src="icon.png" width="32" alt=""> Shortest Path Highlight
 
-When the [Shortest Path](https://runelite.net/plugin-hub/show/shortest-path) plugin is showing a path, this
-highlights which teleport to click when you open a teleport menu: the same cyan highlight Portal Nexus Grid uses for
-the Portal Nexus.
+Shows you what to click next when you're following a path from the
+[Shortest Path](https://runelite.net/plugin-hub/show/shortest-path) plugin.
 
-It covers every menu [Better Teleport Menu](https://runelite.net/plugin-hub/show/better-teleport-menu) gives hotkeys
-to, and reads its custom hotkeys and alternate names:
+Shortest Path tells you to take a spirit tree to the Grand Exchange. This plugin highlights "Grand Exchange" when you
+open the spirit tree's menu, so you don't have to look for it.
 
-- **Spirit trees**, including the one in your house.
-- **Jewellery box.**
-- **Item and cape menus**: achievement diary cape, construction cape, max cape (its submenus too, so "Other
-  Teleports" is highlighted first, then "Farming Guild"), Xeric's talisman and the like.
-- **Map menus**: the quetzal map (from Renu or the quetzal whistle), Fossil Island's magic mushtrees, the gnome
-  glider map, Xeric's talisman's map and the new spirit tree map. Only what you click is highlighted: the icon, not
-  its label.
-- **Charter ships**: the list of destinations and the map beside it.
+![A spirit tree menu with Grand Exchange highlighted](docs/images/menu.png)
 
-In a list that scrolls, the teleport to click is scrolled into view when the menu opens.
-- **Portal Nexus list.** With Portal Nexus Grid on, the grid does its own highlighting instead.
+*The pictures on this page are illustrations, not screenshots.*
 
-**NPCs** on the path are highlighted too, whenever they're nearby: Renu, ship captains, charter ship crews, gnome
-glider pilots, magic carpet merchants and anyone else Shortest Path sends you through.
+## Getting started
 
-**In your house**, what to click is highlighted: the portal, the portal nexus if there's no portal of its own, the
-jewellery box, a mounted item, the fairy ring, the spirit tree or the way out.
+1. Install **Shortest Path** and **Shortest Path Highlight** from the Plugin Hub.
+2. Set a target in Shortest Path, for example by right-clicking the world map.
+3. Follow the path. The next thing to click is highlighted when you reach it.
 
-**Chat options** are highlighted when a teleport or an NPC on the path asks where to go, and so is "Yes" when the
-question names the path's destination.
+For a path to use a kind of transport, it has to be turned on in Shortest Path's settings.
 
-**Minigame teleports** are highlighted click by click: the chat channels' side panel, its Grouping tab, the list of
-minigames, the minigame, then the Teleport button.
+## What it highlights
 
-Better Teleport Menu isn't required: without it, the game's own names and hotkeys are matched instead.
+### Teleport menus
+
+- Spirit trees, the jewellery box and the portal nexus
+- Items and capes with a teleport menu, such as the max cape, achievement diary cape and Xeric's talisman
+- Quetzals, gnome gliders, magic mushtrees and charter ships
+
+In a list that scrolls, the teleport is scrolled into view when the menu opens.
+[Better Teleport Menu](https://runelite.net/plugin-hub/show/better-teleport-menu)'s custom hotkeys and names work too,
+but you don't need that plugin.
+
+### NPCs
+
+NPCs who take you somewhere on the path, such as Renu, ship captains, gnome glider pilots and magic carpet merchants.
+
+### Your house
+
+The portal, jewellery box, mounted item, fairy ring, spirit tree, obelisk or exit portal to use. If your house doesn't
+have the right portal, the portal nexus is highlighted instead.
+
+### Chat options
+
+The option to pick when a teleport or an NPC on the path asks where you want to go.
+
+![Chat options with Wintertodt Camp highlighted](docs/images/chat-options.png)
+
+### Minigame teleports
+
+Each click in turn: the chat channel panel, the Grouping tab, the minigame and the Teleport button.
+
+Spells, inventory items and bank items aren't on this list because Shortest Path highlights those itself.
 
 ## Settings
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| Fill colour | See-through cyan | The colour drawn over what to click. The default is `#2300FFFF`. |
-| Outline | On | Draw a solid border around it as well. |
-| Highlight NPCs | On | Highlight NPCs that are part of the path. |
-| Highlight house teleports | On | Highlight what to click in a player-owned house. |
-| Highlight chat options | On | Highlight the chat option to pick. |
-| Highlight minigame teleports | On | Highlight each click to a minigame teleport. |
+| Fill colour | `#2300FFFF` | The colour drawn over what to click. The first two digits are how solid it is. |
+| Outline | On | Draws a solid border as well. |
+| Highlight NPCs | On | Highlights NPCs on the path. |
+| Highlight house teleports | On | Highlights what to click in a player-owned house. |
+| Highlight chat options | On | Highlights the chat option to pick. |
+| Highlight minigame teleports | On | Highlights each click to a minigame teleport. |
 
-## How it works
+## If nothing is highlighted
 
-When a menu opens, the plugin asks Shortest Path for the path to its current target, worked out from where you're
-standing, using Shortest Path's [plugin messages](https://github.com/Skretzo/shortest-path/blob/master/docs/Cross-plugin-communication.md).
-These don't change the path that's shown or any of its settings. The first teleport on that path that's in the open
-menu is highlighted.
+- Check that Shortest Path is turned on and showing a path.
+- If you changed your path while a menu was open, close the menu and open it again.
+- Chat options and minigame teleports are only highlighted within 15 tiles of where the path uses them.
 
-For NPCs, houses and minigame teleports, it checks each tick whether the shown path has changed, and if so asks for that same path. An NPC is
-highlighted when its name, and its id or menu option, match a step of the path that starts near it.
-Things in a house are matched by id or name alone, since every house is the same place to Shortest Path. Chat options
-and minigame teleports are only highlighted for a step that starts near you.
-
-If you change your path while a menu is open, close and reopen it. For a path to use a menu at all, turn on that
-kind of transport in Shortest Path's settings (spirit trees, the house and its jewellery box, teleportation items).
+Still nothing? Open an issue saying where you were, where the path was going and which menu was open.
 
 ## Development
 
-`./gradlew runClient` starts RuneLite with the plugin loaded; turn on Shortest Path and Better Teleport Menu from the
-Plugin Hub there to try it. `./gradlew test` runs the tests for the name matching.
+`./gradlew runClient` starts RuneLite with the plugin loaded and debug logging on. Install Shortest Path from the
+Plugin Hub there to try it. `./gradlew test` runs the tests.
+
+The plugin only reads the path, through Shortest Path's
+[plugin messages](https://github.com/Skretzo/shortest-path/blob/master/docs/Cross-plugin-communication.md). It never
+changes the path or Shortest Path's settings, and never clicks anything for you.
+
+## Licence
+
+[BSD 2-Clause](LICENSE)

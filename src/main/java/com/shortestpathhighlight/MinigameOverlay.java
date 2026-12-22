@@ -4,6 +4,7 @@ import java.awt.Dimension;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.util.List;
+import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import javax.inject.Inject;
@@ -21,6 +22,8 @@ import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.ui.overlay.Overlay;
 import net.runelite.client.ui.overlay.OverlayLayer;
 import net.runelite.client.ui.overlay.OverlayPosition;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Draws over the next click to a minigame teleport on Shortest Path's path: the chat channels' side
@@ -29,6 +32,8 @@ import net.runelite.client.ui.overlay.OverlayPosition;
 @Singleton
 class MinigameOverlay extends Overlay
 {
+	private static final Logger log = LoggerFactory.getLogger(MinigameOverlay.class);
+
 	/** "Rat Pits Minigame Teleport: 1. Ardougne" */
 	private static final Pattern STEP = Pattern.compile("^(.+?)\\s+Minigame Teleport\\b.*$", Pattern.CASE_INSENSITIVE);
 	/** How near the player has to be to where the path uses the teleport, so it's the next thing to do. */
@@ -73,8 +78,13 @@ class MinigameOverlay extends Overlay
 	public void onGameTick(GameTick event)
 	{
 		final Player player = client.getLocalPlayer();
+		final String before = minigame;
 		minigame = !config.highlightMinigames() || player == null ? null
 			: minigame(route.getTransports(), WorldPoint.fromLocalInstance(client, player.getLocalLocation()));
+		if (!Objects.equals(before, minigame))
+		{
+			log.debug("Minigame to teleport to: {}", minigame);
+		}
 	}
 
 	/** The minigame the path teleports to from about here, or null. */
