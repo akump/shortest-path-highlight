@@ -8,7 +8,7 @@ open the spirit tree's menu, so you don't have to look for it.
 
 ![A spirit tree menu with Grand Exchange highlighted](docs/images/menu.png)
 
-*The pictures on this page are illustrations, not screenshots.*
+*The menu and chat option pictures on this page are illustrations. The house one is a real screenshot.*
 
 ## Getting started
 
@@ -38,6 +38,8 @@ NPCs who take you somewhere on the path, such as Renu, ship captains, gnome glid
 
 The portal, jewellery box, mounted item, fairy ring, spirit tree, obelisk or exit portal to use. If your house doesn't
 have the right portal, the portal nexus is highlighted instead.
+
+![A house with the Waterbirth Island portal highlighted, as the next step of the path](docs/images/house.png)
 
 ### Chat options
 
